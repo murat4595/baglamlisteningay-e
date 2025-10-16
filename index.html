@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Exam - Mexican Food Festival</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            margin: 0;
+            padding: 10px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideIn 1s ease-out;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+                margin: 0;
+            }
+            
+            body {
+                padding: 5px;
+            }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 15px;
+            }
+        }
+
+        .header::before {
+            content: '🎵';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: -20px;
+            left: -20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '🌮';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            bottom: -10px;
+            right: -10px;
+            animation: float 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .exam-image {
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .exam-image {
+                max-width: 100%;
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .exam-image {
+                height: 220px;
+            }
+        }
+
+        .exam-image:hover {
+            transform: scale(1.05);
+        }
+
+        .audio-section {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .audio-section {
+                margin: 10px;
+                padding: 20px 15px;
+                border-radius: 10px;
+            }
+        }
+
+        .audio-controls {
+            margin: 20px 0;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .content {
+            padding: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .content {
+                padding: 15px 10px;
+            }
+        }
+
+        .instructions {
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e17055;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .question {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .question {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+                border-radius: 10px;
+                border-width: 2px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .question {
+                padding: 15px 10px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #ff6b6b;
+        }
+
+        .question:hover::before {
+            left: 100%;
+        }
+
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 1em;
+                margin-bottom: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .question-text {
+                font-size: 0.95em;
+                margin-bottom: 10px;
+            }
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            margin: 10px 0;
+            padding: 15px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            word-wrap: break-word;
+        }
+        
+        @media (max-width: 768px) {
+            .option {
+                padding: 12px;
+                margin: 8px 0;
+                font-size: 0.95em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .option {
+                padding: 10px;
+                margin: 6px 0;
+                font-size: 0.9em;
+            }
+        }
+
+        .option:hover {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .option:hover {
+                transform: translateX(5px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .option:hover {
+                transform: none;
+            }
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .option.selected {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            border-color: #ff4757;
+            animation: selectedPulse 0.5s ease;
+        }
+
+        @keyframes selectedPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 15px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: auto;
+            min-width: 200px;
+        }
+        
+        @media (max-width: 768px) {
+            .submit-btn {
+                padding: 12px 30px;
+                font-size: 1.1em;
+                min-width: 180px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .submit-btn {
+                padding: 10px 25px;
+                font-size: 1em;
+                min-width: 160px;
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffa500, #ff6b6b);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-excellent {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+        }
+
+        .score-good {
+            background: linear-gradient(45deg, #fdcb6e, #e17055);
+            color: white;
+        }
+
+        .score-needs-improvement {
+            background: linear-gradient(45deg, #fd79a8, #e84393);
+            color: white;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        /* Results Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeInOverlay 0.3s ease;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes modalSlideIn {
+            from { 
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500, #4ecdc4, #45b7d1);
+            background-size: 400% 400%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .perfect-score {
+            background: linear-gradient(45deg, #00b894, #00cec9, #74b9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: perfectPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes perfectPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .modal-emoji {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: emojiFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes emojiFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-message {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .modal-details {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .close-modal-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .close-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Confetti Styles */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            pointer-events: none;
+            z-index: 10001;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti:nth-child(2n) { background: #ffa500; animation-delay: 0.1s; }
+        .confetti:nth-child(3n) { background: #4ecdc4; animation-delay: 0.2s; }
+        .confetti:nth-child(4n) { background: #45b7d1; animation-delay: 0.3s; }
+        .confetti:nth-child(5n) { background: #96ceb4; animation-delay: 0.4s; }
+        .confetti:nth-child(6n) { background: #ffeaa7; animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>🎧 Listening Exam 🌮</h1>
+            <p style="font-size: 1.2em; margin: 10px 0;">Mexican Food Festival Conversation</p>
+            <p style="font-size: 1em; opacity: 0.9;">Total Points: 100</p>
+        </header>
+
+        <!-- Image source reverted to local path -->
+        <img src="images/1.png" alt="Mexican Food Festival" class="exam-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+
+        <section class="audio-section">
+            <h2 style="margin-top: 0;">🎵 Listen to the Audio</h2>
+            <p>Play the audio and listen carefully to answer the questions below.</p>
+            <div class="audio-controls">
+                <!-- IMPORTANT: Since the audio source is external (audios/1.mp3), it may not load. -->
+                <audio controls preload="metadata" onerror="this.style.display='none'; document.querySelector('.audio-section p').textContent='Audio file not available - please imagine the conversation about Carlos at the Mexican food festival.';">
+                    <source src="audios/1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </section>
+
+        <div class="content">
+            <div class="instructions">
+                <h3>📋 Instructions</h3>
+                <p><strong>Listen carefully</strong> to the conversation and choose the correct option for each question. Each question is worth <strong>25 points</strong> for a total of <strong>100 points</strong>.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Progress: 0/4 questions answered</p>
+            </div>
+
+            <div id="examQuestions">
+                <div class="question">
+                    <div class="question-number">1</div>
+                    <div class="question-text">What is the main purpose of the conversation?</div>
+                    <ul class="options">
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q1" value="A">
+                                A) To explain the steps of cooking tacos at home
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q1" value="B">
+                                B) To introduce a cook and his experience at the event
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q1" value="C">
+                                C) To compare Mexican and Turkish food
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q1" value="D">
+                                D) To talk about a cooking competition in Istanbul
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">2</div>
+                    <div class="question-text">Why does Carlos ask people the question "Do you want it spicy or mild?"</div>
+                    <ul class="options">
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q2" value="A">
+                                A) Because he likes to talk to everyone.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q2" value="B">
+                                B) Because some people don't like spicy food.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q2" value="C">
+                                C) Because tacos are always spicy.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q2" value="D">
+                                D) Because he only cooks for children.
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">3</div>
+                    <div class="question-text">Why is Carlos at the food festival?</div>
+                    <ul class="options">
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q3" value="A">
+                                A) He is trying to learn Turkish.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q3" value="B">
+                                B) He is selling tacos for money.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q3" value="C">
+                                C) He is sharing Mexican food and culture.
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q3" value="D">
+                                D) He is looking for Turkish pizza.
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-number">4</div>
+                    <div class="question-text">According to which sentence, festival is a friendly and international place?</div>
+                    <ul class="options">
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q4" value="A">
+                                A) "I meet people from many countries."
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q4" value="B">
+                                B) "People here really like tacos."
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q4" value="C">
+                                C) "I want to try seafood today."
+                            </label>
+                        </li>
+                        <li class="option">
+                            <label>
+                                <input type="radio" name="q4" value="D">
+                                D) "Tacos are a traditional dish in Mexico."
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="submit-section">
+                    <button type="button" class="submit-btn" onclick="submitExam()">🎯 Submit Exam</button>
+                    <div class="results" id="results"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Results Modal -->
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal-content">
+            <div class="modal-emoji" id="modalEmoji">🎯</div>
+            <div class="modal-message" id="modalMessage">Your Results</div>
+            <div class="score-display" id="modalScore">0/100</div>
+            <div class="modal-details" id="modalDetails">
+                <p><strong>Questions Answered:</strong> <span id="questionsAnswered">0/4</span></p>
+                <p><strong>Correct Answers:</strong> <span id="correctAnswers">0</span></p>
+                <p><strong>Time Taken:</strong> <span id="timeTaken">0 seconds</span></p>
+            </div>
+            <button class="close-modal-btn" onclick="closeResultsModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        /** --------------------------
+         * MEBİ / STORYLINE YARDIMCI FONKSİYONLARI (LMS Integration Helpers)
+         * These functions handle scoring and reporting to a Learning Management System.
+         * -------------------------- */
+        function getStorylinePlayer() {
+            try {
+                if (typeof window.GetPlayer === 'function') return window.GetPlayer();
+                if (window.parent && typeof window.parent.GetPlayer === 'function') return window.parent.GetPlayer();
+            } catch (e) { /* noop */ }
+            return null;
+        }
+
+        function toISODuration(ms) {
+            // Only second precision is enough
+            var seconds = (ms / 1000).toFixed(2);
+            return 'PT' + seconds + 'S';
+        }
+
+        function sendToMEBI(alinanPuan100, toplamPuan100, basariPuani100, durationISO) {
+            // Calculate scaled score and pass/fail threshold
+            var scaledScore = (toplamPuan100 > 0) ? (alinanPuan100 / toplamPuan100) : 0;
+            var basariEsigi = (toplamPuan100 > 0) ? (basariPuani100 / toplamPuan100) : 0;
+
+            var result = {
+                score: {
+                    max: toplamPuan100,
+                    min: 0,
+                    raw: Math.round(alinanPuan100), // integer
+                    scaled: scaledScore
+                },
+                completion: true,
+                success: scaledScore >= basariEsigi,
+                duration: durationISO,
+                response: [Math.round(alinanPuan100), toplamPuan100, 'Başarı Eşiği: ' + basariPuani100]
+            };
+
+            // Find MEBİ content iframe (example ID: frmApp-0)
+            var lmsWindow = null;
+            try {
+                lmsWindow = window.parent && window.parent.document
+                    ? window.parent.document.getElementById('frmApp-0')?.contentWindow
+                    : null;
+            } catch (e) { /* noop */ }
+
+            if (lmsWindow && typeof lmsWindow.onCompleted === 'function') {
+                console.log('📡 Sending data to MEBİ LMS...', result);
+                lmsWindow.onCompleted(result);
+            } else {
+                console.error('❌ Could not find suitable contentWindow or onCompleted for LMS!');
+            }
+        }
+        
+        /** * SCORM Initialization Function.
+         * Sets the initial lesson status to 'incomplete' when the page loads.
+         */
+        function initializeLMS() {
+            let lms = window.API || window.parent.API || window.top.API;
+            if (!lms || typeof lms.LMSInitialize !== 'function') {
+                console.warn("SCORM API not found on load. Skipping initialization.");
+                return;
+            }
+
+            try {
+                lms.LMSInitialize("");
+                // SCORM 1.2: Set lesson status to incomplete on start
+                lms.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+                // SCORM 2004: Set completion status to incomplete
+                // lms.LMSSetValue('cmi.completion_status', 'incomplete');
+                lms.LMSCommit("");
+                console.log("[SCORM] Initialized LMS status to 'incomplete'.");
+            } catch (e) {
+                console.error(`[SCORM ERROR] Failed to initialize LMS: ${e.message}`);
+            }
+        }
+
+
+        /** * SCORM Completion Signal Function
+         * This function communicates the score and final status to a SCORM-compliant LMS.
+         * @param {number} score - The calculated score (out of 100).
+         */
+        function completeSignalToLMS(score) {
+            // NOTE: This function assumes the LMS environment provides the SCORM API 
+            
+            let lms = window.API || window.parent.API || window.top.API;
+            // Determine success status based on score threshold (MEBI_BASARI_PUANI = 50)
+            const successStatus = score >= MEBI_BASARI_PUANI ? 'passed' : 'failed'; 
+            
+            if (!lms || typeof lms.LMSInitialize !== 'function') {
+                console.warn("SCORM API not found on submit. Reporting via console only.");
+                console.log(`[SCORM MOCK] Score: ${score}/${MEBI_TOPLAM_PUAN}. Status: ${successStatus}`);
+                return; 
+            }
+
+            try {
+                // Initialize is typically done on start, but we re-initialize just in case.
+                lms.LMSInitialize("");
+
+                // 1. Set Score
+                const scaledScore = score / MEBI_TOPLAM_PUAN;
+                
+                // cmi.core.score.raw for SCORM 1.2
+                lms.LMSSetValue('cmi.core.score.raw', score.toString());
+                lms.LMSSetValue('cmi.core.score.max', MEBI_TOPLAM_PUAN.toString());
+                lms.LMSSetValue('cmi.core.score.min', '0');
+                // SCORM 1.2 requires cmi.core.score.raw to be sent. Scaled not required for 1.2.
+                // If using SCORM 2004: lms.LMSSetValue('cmi.score.scaled', scaledScore.toString());
+                
+                // 2. Set Completion/Success Status
+                // SCORM 1.2: Sets overall status (Completed and Passed/Failed)
+                lms.LMSSetValue('cmi.core.lesson_status', successStatus); // Can be 'passed', 'failed', 'completed'
+                
+                // 3. Commit/Save Data
+                lms.LMSCommit("");
+                
+                // 4. Terminate Communication
+                lms.LMSFinish("");
+                
+                console.log(`[SCORM] Successfully reported score and status (${successStatus}) to LMS.`);
+
+            } catch (e) {
+                console.error(`[SCORM ERROR] Failed to communicate with LMS on submission: ${e.message}`);
+                // Log last SCORM error if available
+                if (lms && typeof lms.LMSGetLastError === 'function') {
+                    console.error("SCORM Error Code:", lms.LMSGetLastError());
+                }
+            }
+        }
+
+        // Correct answers
+        const correctAnswers = {
+            q1: 'B',
+            q2: 'B', 
+            q3: 'C',
+            q4: 'A'
+        };
+
+        // Tracking variables
+        let selectedAnswers = {};
+        let answeredQuestions = 0;
+        const MEBI_TOPLAM_PUAN = 100;     // Total points to report to MEBİ / SCORM
+        const MEBI_BASARI_PUANI = 50;     // Pass score threshold for MEBİ / SCORM
+        const startTime = Date.now();
+        let reported = false;             // Prevents double reporting
+
+        // Add event listeners to all radio buttons and option labels
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove selected class from all options in this question
+                const questionOptions = this.closest('.question').querySelectorAll('.option');
+                questionOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to chosen option
+                this.closest('.option').classList.add('selected');
+                
+                // Update selected answers
+                const questionName = this.name;
+                const wasAlreadyAnswered = selectedAnswers[questionName] !== undefined;
+                selectedAnswers[questionName] = this.value;
+                
+                // Update progress if this is a new answer or was already answered (but we only care if it was previously unanswered)
+                if (!wasAlreadyAnswered) {
+                    answeredQuestions++;
+                    updateProgress();
+                }
+                
+                // Create floating emoji effect
+                createFloatingEmoji('✨', this.getBoundingClientRect());
+            });
+        });
+
+        // Add click handlers to option containers for better UX
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio && !radio.checked) {
+                    radio.checked = true;
+                    // Manually dispatch change event if necessary, but typically
+                    // checking the radio button triggers the change event natively.
+                    radio.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+
+        // Update progress bar and text
+        function updateProgress() {
+            const progress = (answeredQuestions / 4) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Progress: ${answeredQuestions}/4 questions answered`;
+        }
+
+        // Create floating emoji animation
+        function createFloatingEmoji(emoji, rect) {
+            const floatingEmoji = document.createElement('div');
+            floatingEmoji.className = 'floating-emoji';
+            floatingEmoji.textContent = emoji;
+            // Center the emoji on the click location
+            floatingEmoji.style.left = rect.left + (rect.width / 2) + 'px';
+            floatingEmoji.style.top = rect.top + (rect.height / 2) + 'px';
+            document.body.appendChild(floatingEmoji);
+            
+            setTimeout(() => {
+                floatingEmoji.remove();
+            }, 3000);
+        }
+
+        // Create confetti effect for perfect score
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 50);
+            }
+        }
+
+        // Show results modal
+        function showResultsModal(score, correctCount, totalQuestions, timeTaken) {
+            const modal = document.getElementById('resultsModal');
+            const modalEmoji = document.getElementById('modalEmoji');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalScore = document.getElementById('modalScore');
+            const questionsAnswered = document.getElementById('questionsAnswered');
+            const correctAnswersSpan = document.getElementById('correctAnswers');
+            const timeTakenSpan = document.getElementById('timeTaken');
+
+            // Update modal content
+            questionsAnswered.textContent = `${totalQuestions}/${totalQuestions}`;
+            correctAnswersSpan.textContent = correctCount;
+            timeTakenSpan.textContent = Math.round(timeTaken / 1000) + ' seconds';
+
+            // Set score display
+            modalScore.textContent = `${score}/100`;
+            
+            // Determine message and emoji based on score
+            if (score === 100) {
+                modalEmoji.textContent = '🏆';
+                modalMessage.textContent = 'PERFECT SCORE!';
+                modalScore.className = 'score-display perfect-score';
+                createConfetti(); // Trigger confetti for perfect score
+            } else if (score >= 75) {
+                modalEmoji.textContent = '🎉';
+                modalMessage.textContent = 'Excellent Work!';
+                modalScore.className = 'score-display';
+            } else if (score >= 50) {
+                modalEmoji.textContent = '👍';
+                modalMessage.textContent = 'Good Job!';
+                modalScore.className = 'score-display';
+            } else {
+                modalEmoji.textContent = '📚';
+                modalMessage.textContent = 'Keep Practicing!';
+                modalScore.className = 'score-display';
+            }
+
+            // Show modal
+            modal.style.display = 'flex';
+        }
+
+        // Close results modal
+        function closeResultsModal() {
+            const modal = document.getElementById('resultsModal');
+            modal.style.display = 'none';
+            
+            // Show the regular results section
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Main submit function
+        function submitExam() {
+            console.log('Submit exam called');
+            
+            // Check if all questions are answered
+            if (Object.keys(selectedAnswers).length < 4) {
+                // Create custom inline notification instead of alert
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(45deg, #fd79a8, #e84393);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 25px;
+                    font-weight: bold;
+                    z-index: 10000;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    animation: slideDown 0.3s ease;
+                `;
+                notification.textContent = 'Please answer all 4 questions before submitting!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+                return;
+            }
+            
+            // Prevent double reporting
+            if (reported) {
+                console.log('Already reported, skipping');
+                return;
+            }
+            reported = true;
+            
+            // Calculate score (each question worth 25 points for total of 100)
+            let score = 0;
+            let correctCount = 0;
+            for (let question in correctAnswers) {
+                if (selectedAnswers[question] === correctAnswers[question]) {
+                    score += 25;
+                    correctCount++;
+                }
+            }
+            
+            console.log('Final score:', score);
+            
+            // Calculate duration and send to MEBİ LMS
+            const endTime = Date.now();
+            const durationMS = endTime - startTime;
+            const durationISO = toISODuration(durationMS);
+            
+            // Send completion data to LMS (always send completion regardless of score)
+            sendToMEBI(score, MEBI_TOPLAM_PUAN, MEBI_BASARI_PUANI, durationISO);
+            
+            // Send SCORM completion signal (Updated to pass the score)
+            completeSignalToLMS(score);
+            
+            // Display results in the regular section
+            const resultsDiv = document.getElementById('results');
+            let resultClass = '';
+            let resultEmoji = '';
+            let resultMessage = '';
+            
+            if (score >= 75) {
+                resultClass = 'score-excellent';
+                resultEmoji = '🎉';
+                resultMessage = 'Excellent work!';
+            } else if (score >= 50) {
+                resultClass = 'score-good';
+                resultEmoji = '👍';
+                resultMessage = 'Good job!';
+            } else {
+                resultClass = 'score-needs-improvement';
+                resultEmoji = '📚';
+                resultMessage = 'Keep practicing!';
+            }
+            
+            resultsDiv.className = `results ${resultClass}`;
+            resultsDiv.innerHTML = `
+                <div style="font-size: 2em; margin-bottom: 10px;">${resultEmoji}</div>
+                <div>Your Score: ${score}/100 points</div>
+                <div style="margin-top: 10px;">${resultMessage}</div>
+            `;
+            
+            // Show results modal first
+            showResultsModal(score, correctCount, 4, durationMS);
+        }
+
+        // Add hover effects to options (only on desktop)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('selected')) {
+                        createFloatingEmoji('👀', this.getBoundingClientRect());
+                    }
+                });
+            });
+        }
+        
+        // Initialize LMS status when the window loads
+        window.onload = initializeLMS;
+        
+    </script>
+     <script src="SCORM_API_wrapper.js"></script>
+     <script>
+         // SCORM Entegrasyon Betikleri
+         var pipwerks = window.pipwerks || {};
+         if (!pipwerks.SCORM) {
+             pipwerks.SCORM = {
+                 version: "1.2",
+                 init: function() { console.warn("SCORM API wrapper (pipwerks) not found."); return false; },
+                 set: function() { return false; },
+                 save: function() { return false; },
+                 quit: function() { return false; }
+             };
+         }
+         
+         pipwerks.SCORM.version = "1.2";
+         let scormInitialized = false;
+ 
+         // SCORM iletişimini başlatan fonksiyon.
+         function initializeSCORM() {
+             if (scormInitialized) {
+                 console.log("SCORM zaten başlatıldı.");
+                 return true;
+             }
+             try {
+                 var initSuccess = pipwerks.SCORM.init();
+                 console.log("SCORM başlatma başarılı: ", initSuccess);
+                 if (initSuccess) {
+                     scormInitialized = true;
+                     pipwerks.SCORM.set("cmi.core.lesson_status", "incomplete");
+                     pipwerks.SCORM.save();
+                     console.log("SCORM başarıyla başlatıldı.");
+                 } else {
+                     console.error("SCORM başlatılamadı.");
+                 }
+                 return initSuccess;
+             } catch (error) {
+                 console.error("SCORM başlatma hatası: ", error);
+                 return false;
+             }
+         }
+ 
+         // Eğitimin tamamlandığı sinyalini LMS'e gönderen fonksiyon.
+         function completeSignalToLMS() {
+             if (!scormInitialized) {
+                 initializeSCORM();
+             }
+             if (scormInitialized) {
+                 try {
+                     var setStatusSuccess = pipwerks.SCORM.set("cmi.core.lesson_status", "completed");
+                     if (setStatusSuccess) {
+                         console.log("SCORM ders durumu 'completed' olarak ayarlandı.");
+                         var saveSuccess = pipwerks.SCORM.save();
+                         if (saveSuccess) {
+                             console.log("SCORM verileri başarıyla kaydedildi.");
+                         } else {
+                             console.error("SCORM verileri kaydedilemedi.");
+                         }
+                     } else {
+                         console.error("SCORM ders durumu ayarlanamadı.");
+                     }
+                 } catch (error) {
+                     console.error("SCORM tamamlama hatası: ", error);
+                 }
+             } else {
+                 console.error("SCORM başlatılmadığı için tamamlama durumu ayarlanamıyor.");
+             }
+         }
+ 
+         // Pencere kapatılmadan önce SCORM oturumunu sonlandır.
+         window.addEventListener("beforeunload", function () {
+             console.log("SCORM oturumu kapatılıyor...");
+             if (scormInitialized) {
+                 pipwerks.SCORM.quit();
+             }
+         });
+ 
+         // Mobil tarayıcılar için ek güvenlik önlemi.
+         window.addEventListener("unload", function () {
+             if (scormInitialized) {
+                 pipwerks.SCORM.quit();
+             }
+         });
+         
+         // Add SCORM call to the existing DOMContentLoaded listener
+         document.addEventListener("DOMContentLoaded", function() {
+             console.log("DOM yüklendi, SCORM başlatılıyor...");
+             initializeSCORM();
+             // As per request, mark as completed on page load.
+             completeSignalToLMS(); 
+         });
+     </script>
+</body>
+</html>

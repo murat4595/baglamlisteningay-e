@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom:lom xmlns:lom="http://ltsc.ieee.org/xsd/LOM"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://ltsc.ieee.org/xsd/LOM LOM.xsd">
+
+    <lom:general>
+        <lom:identifier>
+            <lom:entry>MEXICAN-FOOD-FESTIVAL-V1</lom:entry>
+        </lom:identifier>
+        <lom:title>
+            <lom:string language="en">Listening Exam - Mexican Food Festival</lom:string>
+        </lom:title>
+        <lom:language>en</lom:language>
+        <lom:description>
+            <lom:string language="en">A four-question SCORM package for a listening comprehension exam based on a conversation about a Mexican food festival cook named Carlos.</lom:string>
+        </lom:description>
+        <lom:keyword>
+            <lom:string language="en">Listening</lom:string>
+        </lom:keyword>
+        <lom:keyword>
+            <lom:string language="en">English</lom:string>
+        </lom:keyword>
+        <lom:keyword>
+            <lom:string language="en">Mexican Food</lom:string>
+        </lom:keyword>
+        <lom:keyword>
+            <lom:string language="en">SCORM</lom:string>
+        </lom:keyword>
+    </lom:general>
+
+    <lom:lifecycle>
+        <lom:version>
+            <lom:string language="en">1.0</lom:string>
+        </lom:version>
+        <lom:status>
+            <lom:value>Final</lom:value>
+        </lom:status>
+    </lom:lifecycle>
+
+    <lom:educational>
+        <lom:interactivitytype>
+            <lom:value>Expositive</lom:value>
+        </lom:interactivitytype>
+        <lom:learningresourcetype>
+            <lom:value>Assessment</lom:value>
+        </lom:learningresourcetype>
+        <lom:intendedenduserrole>
+            <lom:value>Learner</lom:value>
+        </lom:intendedenduserrole>
+        <lom:typicallearningtime>
+            <lom:datetime>PT5M</lom:datetime> 
+        </lom:typicallearningtime>
+    </lom:educational>
+
+    <lom:technical>
+        <lom:format>text/html</lom:format>
+        <lom:location>index.html</lom:location>
+    </lom:technical>
+
+</lom:lom>

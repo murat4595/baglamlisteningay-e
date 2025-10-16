@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MANIFEST-MEXICAN-FOOD-FESTIVAL-V1"
+          version="1"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                              http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+    <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+    </metadata>
+
+    <organizations default="ORG-MEXICAN-FOOD-FESTIVAL">
+        <organization identifier="ORG-MEXICAN-FOOD-FESTIVAL">
+            <title>Listening Exam - Mexican Food Festival</title>
+            <item identifier="ITEM-LISTENING-EXAM-1"
+                  identifierref="RESOURCE-LISTENING-EXAM"
+                  isvisible="true">
+                <title>Listening Exam - Mexican Food Festival</title>
+            </item>
+        </organization>
+    </organizations>
+
+    <resources>
+        <resource identifier="RESOURCE-LISTENING-EXAM"
+                  type="webcontent"
+                  adlcp:scormtype="sco"
+                  href="index.html">
+            <file href="index.html"/>
+            <file href="images/1.png"/> 
+            <file href="audios/1.mp3"/> 
+            </resource>
+    </resources>
+
+</manifest>
